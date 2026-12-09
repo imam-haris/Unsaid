@@ -81,8 +81,15 @@ export async function POST(req: Request) {
         return NextResponse.json({ error: 'Patient already has an active assignment' }, { status: 400 });
       }
 
-      const assignment = await prisma.assignment.create({
-        data: { patientId, counsellorId },
+      const assignment = await prisma.assignment.upsert({
+        where: {
+          patientId_counsellorId: { patientId, counsellorId },
+        },
+        update: {
+          isActive: true,
+          assignedAt: new Date(),
+        },
+        create: { patientId, counsellorId },
         include: {
           patient: { select: { id: true, email: true, name: true, role: true } },
           counsellor: { select: { id: true, email: true, name: true, role: true } },
@@ -92,13 +99,22 @@ export async function POST(req: Request) {
       return NextResponse.json({ assignment, message: 'Assignment created' });
     }
 
+    if (session.user.role !== 'USER') {
+      return NextResponse.json(
+        { error: 'Only patients can request a counsellor assignment' },
+        { status: 403 }
+      );
+    }
+
     // Regular user (patient) requests a random counsellor assignment
     const currentUserId = session.user.id;
     
     // Check if patient already has an active assignment
     const existing = await prisma.assignment.findFirst({
       where: { patientId: currentUserId, isActive: true },
-      include: { counsellor: true },
+      include: {
+        counsellor: { select: { id: true, email: true, name: true, role: true, lastActive: true } },
+      },
     });
 
     if (existing) {
@@ -120,9 +136,19 @@ export async function POST(req: Request) {
     // Randomly select a counsellor
     const randomCounsellor = counsellors[Math.floor(Math.random() * counsellors.length)];
 
-    // Create assignment
-    const assignment = await prisma.assignment.create({
-      data: {
+    // Create or reactivate assignment
+    const assignment = await prisma.assignment.upsert({
+      where: {
+        patientId_counsellorId: {
+          patientId: currentUserId,
+          counsellorId: randomCounsellor.id,
+        },
+      },
+      update: {
+        isActive: true,
+        assignedAt: new Date(),
+      },
+      create: {
         patientId: currentUserId,
         counsellorId: randomCounsellor.id,
       },

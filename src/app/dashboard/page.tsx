@@ -1,24 +1,27 @@
 'use client';
 
-import React from 'react';
-import { useSession } from 'next-auth/react';
-import { redirect } from 'next/navigation';
+import React, { useEffect } from 'react';
+import { useSession, signOut } from 'next-auth/react';
+import { useRouter } from 'next/navigation';
 import CounsellorDashboard from '@/components/CounsellorDashboard';
+import RequestCounsellor from '@/components/RequestCounsellor';
 
 export default function DashboardPage() {
   const { data: session, status } = useSession();
+  const router = useRouter();
 
-  // Redirect to signin if not authenticated
-  if (status === 'loading') {
+  useEffect(() => {
+    if (status === 'unauthenticated') {
+      router.replace('/signin');
+    }
+  }, [status, router]);
+
+  if (status === 'loading' || status === 'unauthenticated') {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-xl text-gray-600">Loading...</div>
       </div>
     );
-  }
-
-  if (status === 'unauthenticated') {
-    redirect('/signin');
   }
 
   const user = session?.user;
@@ -36,8 +39,8 @@ export default function DashboardPage() {
             <div className="flex items-center gap-4">
               <span className="text-gray-700">{user?.name || user?.email}</span>
               <button
-                onClick={() => window.location.href = '/api/auth/signout'}
-                className="px-4 py-2 text-sm font-medium text-gray-700 hover:text-gray-900"
+                onClick={() => signOut({ callbackUrl: '/signin' })}
+                className="px-4 py-2 text-sm font-medium text-gray-700 hover:text-gray-900 cursor-pointer"
               >
                 Sign Out
               </button>
@@ -50,17 +53,14 @@ export default function DashboardPage() {
         {user?.role === 'COUNSELLOR' ? (
           <CounsellorDashboard />
         ) : (
-          <div className="bg-white rounded-lg shadow-md p-6">
-            <h2 className="text-2xl font-bold text-gray-800 mb-4">Welcome to Your Dashboard</h2>
-            <p className="text-gray-600 mb-6">
-              You can access your mental health resources and chat with your assigned counsellor.
-            </p>
-            <button
-              onClick={() => window.dispatchEvent(new Event('open-chat'))}
-              className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg"
-            >
-              💬 Open Chat
-            </button>
+          <div className="space-y-6">
+            <div className="bg-white rounded-lg shadow-md p-6">
+              <h2 className="text-2xl font-bold text-gray-800 mb-2">Welcome to Your Dashboard</h2>
+              <p className="text-gray-600">
+                Connect with your assigned counsellor via live chat or secure video consultation.
+              </p>
+            </div>
+            <RequestCounsellor />
           </div>
         )}
       </main>

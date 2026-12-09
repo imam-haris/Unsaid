@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Urbanist } from "next/font/google";
 import "./globals.css";
+import "@stream-io/video-react-sdk/dist/css/styles.css";
 import ClientProviders from '@/components/ClientProviders';
 import { Analytics } from "@vercel/analytics/next"
 
@@ -24,6 +25,7 @@ export default function RootLayout({
     <html lang="en">
       <body
         className={`${urbanist.variable} antialiased`}
+        suppressHydrationWarning={true}
       >
         <Analytics/>
         <ClientProviders>

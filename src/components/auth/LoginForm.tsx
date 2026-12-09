@@ -43,9 +43,14 @@ export default function LogInForm() {
         if (role === 'ADMIN') {
           console.log('Redirecting to admin');
           window.location.href = '/admin';
-        } else {
+        }
+        else if (role === "COUNSELLOR") {
+          console.log('Redirecting to counsellor');
+          window.location.href = '/dashboard';
+        }
+        else {
           console.log('Redirecting to connect');
-          window.location.href = '/connect';
+          window.location.href = '/';
         }
       }
     } catch {
@@ -60,13 +65,13 @@ export default function LogInForm() {
       className="relative flex flex-col items-center overflow-hidden p-0 w-full max-w-md mx-auto"
       onSubmit={handleSubmit}
     >
-      <Image 
-      src="/Fprint.svg" 
-      alt="fingerprint_logo" 
-      width={64} 
-      height={64} 
-      className="cursor-pointer"
-      onClick={() => window.location.href = "/"} 
+      <Image
+        src="/Fprint.svg"
+        alt="fingerprint_logo"
+        width={64}
+        height={64}
+        className="cursor-pointer"
+        onClick={() => window.location.href = "/"}
       />
       <div
         className="font-unsaid font-extrabold mt-8 mb-3"
@@ -160,9 +165,8 @@ export default function LogInForm() {
               onChange={(e) => setRememberMe(e.target.checked)}
             />
             <span
-              className={`pointer-events-none absolute ml-0.5 w-5 h-5 flex items-center justify-center ${
-                !rememberMe ? "hidden" : ""
-              }`}
+              className={`pointer-events-none absolute ml-0.5 w-5 h-5 flex items-center justify-center ${!rememberMe ? "hidden" : ""
+                }`}
             >
               <Image
                 src="/auth/checkmark.svg"
@@ -190,11 +194,10 @@ export default function LogInForm() {
         <button
           type="submit"
           disabled={loading}
-          className={`flex flex-row justify-center items-center gap-2 rounded-full mt-4 w-full py-4 px-6 transition-colors cursor-pointer ${
-            loading
-              ? "bg-[#F4A258] cursor-not-allowed"
-              : "bg-[#F4A258] hover:bg-[#e69548]"
-          }`}
+          className={`flex flex-row justify-center items-center gap-2 rounded-full mt-4 w-full py-4 px-6 transition-colors cursor-pointer ${loading
+            ? "bg-[#F4A258] cursor-not-allowed"
+            : "bg-[#F4A258] hover:bg-[#e69548]"
+            }`}
         >
           <div
             className="font-unsaid font-extrabold"
@@ -221,7 +224,7 @@ export default function LogInForm() {
             className="cursor-pointer hover:underline"
             style={{ color: "#F4A258", fontSize: "16px" }}
             onClick={() => router.push("/signup")}
-            >
+          >
             Sign Up
           </div>
         </div>

@@ -2,6 +2,9 @@
 
 import React, { useEffect, useState } from 'react';
 import { useSession } from 'next-auth/react';
+import { useRouter } from 'next/navigation';
+import { Video } from 'lucide-react';
+import { buildAssignmentCallId } from '@/lib/meeting';
 
 type Patient = {
   id: string;
@@ -20,6 +23,7 @@ type Assignment = {
 
 export default function CounsellorDashboard() {
   const { data: session } = useSession();
+  const router = useRouter();
   const [assignments, setAssignments] = useState<Assignment[]>([]);
   const [loading, setLoading] = useState(false);
 
@@ -41,7 +45,7 @@ export default function CounsellorDashboard() {
   useEffect(() => {
     if (session?.user?.role === 'COUNSELLOR') {
       fetchAssignments();
-      
+
       // Refresh every 5 seconds to update activity status in real-time
       const interval = setInterval(fetchAssignments, 5000);
       return () => clearInterval(interval);
@@ -58,6 +62,13 @@ export default function CounsellorDashboard() {
     }
   };
 
+  const startVideoCall = (patientId: string) => {
+    if (session?.user?.id) {
+      const callId = buildAssignmentCallId(session.user.id, patientId);
+      router.push(`/meeting/${callId}`);
+    }
+  };
+
   const isOnline = (lastActive?: string | null) => {
     if (!lastActive) return false;
     const fiveMinutesAgo = Date.now() - 5 * 60 * 1000;
@@ -71,9 +82,9 @@ export default function CounsellorDashboard() {
   return (
     <div className="p-6 bg-white rounded-lg shadow-md">
       <h2 className="text-2xl font-bold text-gray-800 mb-4">Your Assigned Patients</h2>
-      
+
       {loading && <div className="text-gray-600">Loading...</div>}
-      
+
       {!loading && assignments.length === 0 && (
         <div className="text-center py-8 text-gray-600">
           <p>No patients assigned yet.</p>
@@ -124,9 +135,16 @@ export default function CounsellorDashboard() {
 
                 <button
                   onClick={() => openChat(assignment.patientId)}
-                  className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded-lg transition-colors"
+                  className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-5 rounded-lg transition-colors cursor-pointer"
                 >
                   💬 Chat
+                </button>
+                <button
+                  onClick={() => startVideoCall(assignment.patientId)}
+                  className="bg-[#FB8728] hover:bg-[#e5761a] text-white font-semibold py-2 px-5 rounded-lg transition-colors flex items-center gap-2 cursor-pointer"
+                >
+                  <Video size={18} />
+                  <span>Video Call</span>
                 </button>
               </div>
             </div>
@@ -136,7 +154,7 @@ export default function CounsellorDashboard() {
 
       <div className="mt-6 p-4 bg-blue-50 rounded-lg">
         <p className="text-sm text-blue-800">
-          <strong>Note:</strong> Patients are automatically assigned to you. Chat with them by clicking the chat button above.
+          <strong>Note:</strong> Patients are automatically assigned to you. Chat with them by clicking the chat button below.
         </p>
       </div>
     </div>

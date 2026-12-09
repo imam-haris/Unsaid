@@ -1,0 +1,178 @@
+export const counsellors = [
+  {
+    name: "Dr. Priya Sharma",
+    title: "Specialist in Family Dynamics | Navigating Parental Pressure & Expectations",
+    img: "/counsellors/counsellor.png",
+    category: "Family",
+    socials: [
+      { icon: "/counsellors/insta_icon_brown.svg", link: "/", alt: "Instagram" },
+      { icon: "/counsellors/yt_icon_brown.svg", link: "/", alt: "YouTube" },
+      { icon: "/counsellors/linkedin_icon_brown.svg", link: "/", alt: "LinkedIn" },
+    ],
+  },
+  {
+    name: "Dr. Rohan Mehta",
+    title: "Academic Stress Expert | Managing Books, Deadlines & Performance Anxiety",
+    img: "/counsellors/counsellor.png",
+    category: "Academic",
+    socials: [
+      { icon: "/counsellors/insta_icon_brown.svg", link: "/", alt: "Instagram" },
+      { icon: "/counsellors/yt_icon_brown.svg", link: "/", alt: "YouTube" },
+      { icon: "/counsellors/linkedin_icon_brown.svg", link: "/", alt: "LinkedIn" },
+    ],
+  },
+  {
+    name: "Dr. Ananya Gupta",
+    title: "Social Boundary Specialist | Overcoming Outdated Rules & Social Expectations",
+    img: "/counsellors/counsellor.png",
+    category: "SocialRules",
+    socials: [
+      { icon: "/counsellors/insta_icon_brown.svg", link: "/", alt: "Instagram" },
+      { icon: "/counsellors/yt_icon_brown.svg", link: "/", alt: "YouTube" },
+      { icon: "/counsellors/linkedin_icon_brown.svg", link: "/", alt: "LinkedIn" },
+    ],
+  },
+  {
+    name: "Dr. Aarav Singh",
+    title: "Relationship Strategist | Friendship Dilemmas & Social Connection Support",
+    img: "/counsellors/counsellor.png",
+    category: "Friendship",
+    socials: [
+      { icon: "/counsellors/insta_icon_brown.svg", link: "/", alt: "Instagram" },
+      { icon: "/counsellors/yt_icon_brown.svg", link: "/", alt: "YouTube" },
+      { icon: "/counsellors/linkedin_icon_brown.svg", link: "/", alt: "LinkedIn" },
+    ],
+  },
+  {
+    name: "Dr. Meera Iyer",
+    title: "Love Life Consultant | Untangling Relationship Knots & Emotional Health",
+    img: "/counsellors/counsellor.png",
+    category: "LoveLife",
+    socials: [
+      { icon: "/counsellors/insta_icon_brown.svg", link: "/", alt: "Instagram" },
+      { icon: "/counsellors/yt_icon_brown.svg", link: "/", alt: "YouTube" },
+      { icon: "/counsellors/linkedin_icon_brown.svg", link: "/", alt: "LinkedIn" },
+    ],
+  },
+  {
+    name: "Dr. Kabir Das",
+    title: "Identity Exploration Coach | Celebrating Self-Identity & LGBTQ+ Well-being",
+    img: "/counsellors/counsellor.png",
+    category: "Identity",
+    socials: [
+      { icon: "/counsellors/insta_icon_brown.svg", link: "/", alt: "Instagram" },
+      { icon: "/counsellors/yt_icon_brown.svg", link: "/", alt: "YouTube" },
+      { icon: "/counsellors/linkedin_icon_brown.svg", link: "/", alt: "LinkedIn" },
+    ],
+  },
+  {
+    name: "Dr. Sana Khan",
+    title: "Recovery Specialist | Healing from Substance Dependence & Habit Formation",
+    img: "/counsellors/counsellor.png",
+    category: "Substance",
+    socials: [
+      { icon: "/counsellors/insta_icon_brown.svg", link: "/", alt: "Instagram" },
+      { icon: "/counsellors/yt_icon_brown.svg", link: "/", alt: "YouTube" },
+      { icon: "/counsellors/linkedin_icon_brown.svg", link: "/", alt: "LinkedIn" },
+    ],
+  },
+  {
+    name: "Dr. Vikram Seth",
+    title: "Career Pathing Expert | Navigating Life Purpose & Dream Career Goals",
+    img: "/counsellors/counsellor.png",
+    category: "Career",
+    socials: [
+      { icon: "/counsellors/insta_icon_brown.svg", link: "/", alt: "Instagram" },
+      { icon: "/counsellors/yt_icon_brown.svg", link: "/", alt: "YouTube" },
+      { icon: "/counsellors/linkedin_icon_brown.svg", link: "/", alt: "LinkedIn" },
+    ],
+  },
+  {
+    name: "Dr. Elena Gilbert",
+    title: "Family Conflict Mediator | Resolving Generational Gaps & Domestic Stress",
+    img: "/counsellors/counsellor.png",
+    category: "Family",
+    socials: [
+      { icon: "/counsellors/insta_icon_brown.svg", link: "/", alt: "Instagram" },
+      { icon: "/counsellors/yt_icon_brown.svg", link: "/", alt: "YouTube" },
+      { icon: "/counsellors/linkedin_icon_brown.svg", link: "/", alt: "LinkedIn" },
+    ],
+  },
+  {
+    name: "Dr. Stefan Salvatore",
+    title: "Performance Psychologist | Overcoming Exam Stress & Academic Burnout",
+    img: "/counsellors/counsellor.png",
+    category: "Academic",
+    socials: [
+      { icon: "/counsellors/insta_icon_brown.svg", link: "/", alt: "Instagram" },
+      { icon: "/counsellors/yt_icon_brown.svg", link: "/", alt: "YouTube" },
+      { icon: "/counsellors/linkedin_icon_brown.svg", link: "/", alt: "LinkedIn" },
+    ],
+  },
+  {
+    name: "Dr. Bonnie Bennett",
+    title: "Empowerment Coach | Challenging Societal Norms & Finding Your Voice",
+    img: "/counsellors/counsellor.png",
+    category: "SocialRules",
+    socials: [
+      { icon: "/counsellors/insta_icon_brown.svg", link: "/", alt: "Instagram" },
+      { icon: "/counsellors/yt_icon_brown.svg", link: "/", alt: "YouTube" },
+      { icon: "/counsellors/linkedin_icon_brown.svg", link: "/", alt: "LinkedIn" },
+    ],
+  },
+  {
+    name: "Dr. Damon Salvatore",
+    title: "Social Skills Trainer | Enhancing Friendships & Navigating Social Groups",
+    img: "/counsellors/counsellor.png",
+    category: "Friendship",
+    socials: [
+      { icon: "/counsellors/insta_icon_brown.svg", link: "/", alt: "Instagram" },
+      { icon: "/counsellors/yt_icon_brown.svg", link: "/", alt: "YouTube" },
+      { icon: "/counsellors/linkedin_icon_brown.svg", link: "/", alt: "LinkedIn" },
+    ],
+  },
+  {
+    name: "Dr. Caroline Forbes",
+    title: "Intimacy & Relationship Guide | Healing Love Life Tangles & Heartbreak",
+    img: "/counsellors/counsellor.png",
+    category: "LoveLife",
+    socials: [
+      { icon: "/counsellors/insta_icon_brown.svg", link: "/", alt: "Instagram" },
+      { icon: "/counsellors/yt_icon_brown.svg", link: "/", alt: "YouTube" },
+      { icon: "/counsellors/linkedin_icon_brown.svg", link: "/", alt: "LinkedIn" },
+    ],
+  },
+  {
+    name: "Dr. Alaric Saltzman",
+    title: "Identity & Purpose Mentor | Mid-life Transitions & Self-Discovery",
+    img: "/counsellors/counsellor.png",
+    category: "Identity",
+    socials: [
+      { icon: "/counsellors/insta_icon_brown.svg", link: "/", alt: "Instagram" },
+      { icon: "/counsellors/yt_icon_brown.svg", link: "/", alt: "YouTube" },
+      { icon: "/counsellors/linkedin_icon_brown.svg", link: "/", alt: "LinkedIn" },
+    ],
+  },
+  {
+    name: "Dr. Tyler Lockwood",
+    title: "Addiction Recovery Specialist | Building Resilience & Sober Living",
+    img: "/counsellors/counsellor.png",
+    category: "Substance",
+    socials: [
+      { icon: "/counsellors/insta_icon_brown.svg", link: "/", alt: "Instagram" },
+      { icon: "/counsellors/yt_icon_brown.svg", link: "/", alt: "YouTube" },
+      { icon: "/counsellors/linkedin_icon_brown.svg", link: "/", alt: "LinkedIn" },
+    ],
+  },
+  {
+    name: "Dr. Jeremy Gilbert",
+    title: "Dream Path Facilitator | Career Strategy & Finding Professional Fulfillment",
+    img: "/counsellors/counsellor.png",
+    category: "Career",
+    socials: [
+      { icon: "/counsellors/insta_icon_brown.svg", link: "/", alt: "Instagram" },
+      { icon: "/counsellors/yt_icon_brown.svg", link: "/", alt: "YouTube" },
+      { icon: "/counsellors/linkedin_icon_brown.svg", link: "/", alt: "LinkedIn" },
+    ],
+  },
+];

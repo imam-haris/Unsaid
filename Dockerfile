@@ -12,8 +12,12 @@ RUN npm ci --only=production && \
 # Copy source code
 COPY . .
 
+# Build-time public Stream API key for Next.js client bundle
+ARG NEXT_PUBLIC_STREAM_API_KEY
+ENV NEXT_PUBLIC_STREAM_API_KEY=$NEXT_PUBLIC_STREAM_API_KEY
+
 # Generate Prisma client
-RUN npx prisma generate --no-engine
+RUN npx prisma generate
 
 # Build Next.js application
 RUN npm run build

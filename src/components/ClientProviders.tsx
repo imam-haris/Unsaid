@@ -5,13 +5,16 @@ import React from 'react';
 import ChatWidget from '@/components/ChatWidget';
 import PresenceTracker from '@/components/PresenceTracker';
 import PasswordChangeCheck from '@/components/auth/PasswordChangeCheck';
+import StreamVideoProvider from '@/providers/StreamVideoProvider';
 
 export default function ClientProviders({ children }: { children: React.ReactNode }) {
   return (
     <SessionProvider>
       <PasswordChangeCheck />
       <PresenceTracker />
-      {children}
+      <StreamVideoProvider>
+        {children}
+      </StreamVideoProvider>
       <ChatWidget />
     </SessionProvider>
   );

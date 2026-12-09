@@ -2,17 +2,21 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import Navbar from "@/components/navBar_v1";
+import Navbar from "@/components/navBar_v2";
 import Footer from "@/components/footer_v1";
 import { useSession } from "next-auth/react";
 import GADTest from "@/components/assessment/GADTest";
 import CalmSpace from "@/components/assessment/CalmSpace";
+import MindfulReset from "@/components/assessment/MindfulReset";
+import { useRouter } from "next/navigation";
 
 export default function Assessment() {
   const { data: session } = useSession();
   const userName = session?.user?.name ?? "Shinomiya";
   const [showGADTest, setShowGADTest] = useState(false);
   const [showCalmSpace, setShowCalmSpace] = useState(false);
+  const [showMindfulReset, setShowMindfulReset] = useState(false);
+  const router = useRouter();
 
   return (
     <div className="relative w-full min-h-screen flex flex-col m-0">
@@ -33,7 +37,7 @@ export default function Assessment() {
         />
 
         {/* Text Overlay */}
-        <div 
+        <div
           className="absolute font-unsaid font-extrabold bottom-5 left-10"
           style={{ color: "#FB8728", fontSize: "48px" }}
         >
@@ -43,8 +47,8 @@ export default function Assessment() {
 
       <div className="flex flex-col items-start gap-12 px-10 py-16">
         <div className="flex flex-col items-start gap-4">
-          <div 
-            className="font-unsaid font-extrabold" 
+          <div
+            className="font-unsaid font-extrabold"
             style={{ color: "#A1CDD9", fontSize: "60px" }}
           >
             Pick what you <span className="text-[#FB8728]">need!</span>
@@ -58,7 +62,7 @@ export default function Assessment() {
         </div>
         <div className="flex flex-row items-stretch gap-5 w-full">
           {/* 1st Card */}
-          <div 
+          <div
             onClick={() => setShowGADTest(true)}
             className="group flex flex-col items-center justify-between rounded-4xl p-6 gap-4 bg-[#FB8728] hover:scale-105 transition-transform cursor-pointer"
           >
@@ -99,7 +103,10 @@ export default function Assessment() {
           </div>
 
           {/* 2nd Card */}
-          <div className="group flex flex-col items-center justify-between rounded-4xl p-6 gap-4 bg-[#7AA06F] hover:scale-105 transition-transform">
+          <div
+            onClick={() => setShowMindfulReset(true)}
+            className="group flex flex-col items-center justify-between rounded-4xl p-6 gap-4 bg-[#7AA06F] hover:scale-105 transition-transform cursor-pointer"
+          >
             <div className="flex flex-row items-center w-full justify-between">
               <div
                 className="font-unsaid font-bold text-white"
@@ -137,7 +144,7 @@ export default function Assessment() {
           </div>
 
           {/* 3rd Card */}
-          <div 
+          <div
             onClick={() => setShowCalmSpace(true)}
             className="group flex flex-col items-center justify-between rounded-4xl p-6 gap-4 bg-[#F4A258] hover:scale-105 transition-transform cursor-pointer"
           >
@@ -179,7 +186,8 @@ export default function Assessment() {
 
           {/* 4th Card */}
           <div
-            className="group flex flex-col flex-1 items-start justify-between rounded-4xl p-6 gap-4 bg-[#A1CDD9] hover:scale-105 transition-transform bg-no-repeat bg-right bg-contain"
+            onClick={() => router.push("/get_in_touch")}
+            className="group flex flex-col flex-1 items-start justify-between rounded-4xl p-6 gap-4 bg-[#A1CDD9] hover:scale-105 transition-transform bg-no-repeat bg-right bg-contain cursor-pointer"
             style={{
               backgroundImage: "url('/assessment/ready_talk_image.svg')",
               backgroundSize: "auto 100%",
@@ -249,6 +257,7 @@ export default function Assessment() {
 
       {showGADTest && <GADTest onClose={() => setShowGADTest(false)} />}
       {showCalmSpace && <CalmSpace onClose={() => setShowCalmSpace(false)} />}
+      {showMindfulReset && <MindfulReset onClose={() => setShowMindfulReset(false)} />}
     </div>
   );
 }

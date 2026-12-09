@@ -2,8 +2,10 @@
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useSession } from 'next-auth/react';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
+import { Video } from 'lucide-react';
 import socketService, { MessageData } from '@/lib/socket';
+import { buildAssignmentCallId } from '@/lib/meeting';
 
 type Patient = {
   id: string;
@@ -18,10 +20,20 @@ type Assignment = {
   patient: Patient;
 };
 
+const ClientOnly: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [hasMounted, setHasMounted] = useState(false);
+  useEffect(() => {
+    setHasMounted(true);
+  }, []);
+  if (!hasMounted) return null;
+  return <>{children}</>;
+};
+
 const ChatWidget: React.FC = () => {
   const { data: session } = useSession();
   const user = session?.user;
   const pathname = usePathname();
+  const router = useRouter();
 
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<{ text: string; ts: number; sender?: string; senderId?: string }[]>([]);
@@ -315,7 +327,32 @@ const ChatWidget: React.FC = () => {
 
   if (!session || !user) return null;
 
-  const shouldHideButton = user.role === 'COUNSELLOR' && pathname === '/connect';
+  const activeCallId =
+    user?.role === 'COUNSELLOR' && selectedPatient
+      ? buildAssignmentCallId(user.id, selectedPatient.id)
+      : user?.role === 'USER' && assignedCounsellor
+      ? buildAssignmentCallId(assignedCounsellor.id, user.id)
+      : null;
+
+  const startPrivateVideoCall = () => {
+    if (!activeCallId || !user) return;
+    const meetingPath = `/meeting/${activeCallId}`;
+    if (socketService.isConnected()) {
+      const sender = user.email ?? user.id ?? 'User';
+      socketService.sendMessage(
+        channelName,
+        `Started a video consultation: ${meetingPath}`,
+        sender,
+        user.id
+      );
+    }
+    setOpen(false);
+    router.push(meetingPath);
+  };
+
+  const shouldHideButton =
+    pathname?.startsWith('/meeting') ||
+    (user.role === 'COUNSELLOR' && pathname === '/connect');
   const showPatientSelection = user.role === 'COUNSELLOR' && !selectedPatient && open;
 
   const isOnline = (lastActive?: string | null) => {
@@ -329,7 +366,7 @@ const ChatWidget: React.FC = () => {
   };
 
   return (
-    <>
+    <ClientOnly>
       <style jsx>{`
         .custom-scrollbar::-webkit-scrollbar { width: 6px; }
         .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
@@ -386,14 +423,26 @@ const ChatWidget: React.FC = () => {
                   {user.role === 'USER' ? assignedCounsellor?.name : selectedPatient?.name}
                 </span>
               </div>
-              {user.role === 'COUNSELLOR' && (
-                <button 
-                  onClick={() => { setSelectedPatient(null); setIsSubscribed(false); setMessages([]); }}
-                  className="text-[10px] font-bold text-[#A1CDD9] hover:text-[#8BBDCC] uppercase tracking-wider"
-                >
-                  Switch
-                </button>
-              )}
+              <div className="flex items-center gap-2">
+                {activeCallId && (
+                  <button
+                    onClick={startPrivateVideoCall}
+                    className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FB8728] hover:bg-[#e5761a] text-white text-[11px] font-bold transition-colors cursor-pointer"
+                    title="Start Video Consultation"
+                  >
+                    <Video size={13} />
+                    <span>Video Call</span>
+                  </button>
+                )}
+                {user.role === 'COUNSELLOR' && (
+                  <button 
+                    onClick={() => { setSelectedPatient(null); setIsSubscribed(false); setMessages([]); }}
+                    className="text-[10px] font-bold text-[#A1CDD9] hover:text-[#8BBDCC] uppercase tracking-wider cursor-pointer"
+                  >
+                    Switch
+                  </button>
+                )}
+              </div>
             </div>
           )}
 
@@ -457,6 +506,7 @@ const ChatWidget: React.FC = () => {
                 ) : (
                   messages.map((m, i) => {
                     const own = isOwnMessage(m.sender, m.senderId);
+                    const meetingMatch = m.text.match(/(\/meeting\/[a-zA-Z0-9_-]+)/);
                     return (
                       <div key={i} className={`flex flex-col ${own ? "items-end" : "items-start"}`}>
                         <div className={`max-w-[85%] px-5 py-3.5 rounded-3xl text-base font-unsaid font-bold shadow-sm ${
@@ -464,7 +514,23 @@ const ChatWidget: React.FC = () => {
                             ? "bg-[#A1CDD9] text-white rounded-tr-none" 
                             : "bg-white text-[#736B66] rounded-tl-none border border-[#E5E1DE]"
                         }`}>
-                          {m.text}
+                          <span>{m.text}</span>
+                          {meetingMatch && (
+                            <button
+                              onClick={() => {
+                                setOpen(false);
+                                router.push(meetingMatch[1]);
+                              }}
+                              className={`mt-2 flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-extrabold transition-colors cursor-pointer ${
+                                own
+                                  ? "bg-white text-[#736B66] hover:bg-[#F7F4F2]"
+                                  : "bg-[#FB8728] text-white hover:bg-[#e5761a]"
+                              }`}
+                            >
+                              <Video size={14} />
+                              <span>Join Video Call</span>
+                            </button>
+                          )}
                         </div>
                         <span className="text-[10px] font-bold text-[#A39C98] mt-1.5 px-2 uppercase tracking-tighter">
                           {formatTime(m.ts)}
@@ -521,7 +587,7 @@ const ChatWidget: React.FC = () => {
           </button>
         </div>
       )}
-    </>
+    </ClientOnly>
   );
 };
 

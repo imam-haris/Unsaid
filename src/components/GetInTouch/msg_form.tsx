@@ -243,10 +243,10 @@ const MsgForm: React.FC = () => {
         <button
             onClick={handleSubmit}
             disabled={!termsAccepted}
-            className={`flex flex-row rounded-full font-unsaid font-extrabold px-8 py-4 gap-3 self-end
-            ${termsAccepted ? "bg-[#A1CDD9] cursor-pointer" : "bg-gray-400 cursor-not-allowed"}`}
+            className={`flex flex-row rounded-full font-unsaid font-extrabold px-8 py-4 gap-3 self-end shadow-lg transition-all active:scale-95
+            ${termsAccepted ? "bg-[#A1CDD9] cursor-pointer hover:bg-[#8BBDCC]" : "bg-gray-300 cursor-not-allowed opacity-60"}`}
         >
-            <div className="font-unsaid font-extrabold text-left text-white text-lg">Submit Form</div>
+            <span className="font-unsaid font-extrabold text-left text-white text-lg">Submit Form</span>
             <Image src="/right_arrow.svg" alt="Arrow" width={20} height={27} className="w-5" />
         </button>
         </div>

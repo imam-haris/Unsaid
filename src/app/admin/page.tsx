@@ -1,19 +1,39 @@
 "use client";
 
-import React, { useState } from 'react';
-import { signOut } from 'next-auth/react';
+import React, { useEffect, useState } from 'react';
+import { signOut, useSession } from 'next-auth/react';
+import { useRouter } from 'next/navigation';
 import AdminUserList from '../../components/AdminUserList';
 import AdminUserUpload from '../../components/AdminUserUpload';
 import AdminAssignments from '../../components/AdminAssignments';
 import ActivityTester from '../../components/ActivityTester';
 import AdminChatHistory from '../../components/AdminChatHistory';
 import AdminContactMessages from '../../components/AdminContactMessages';
+import AdminFeedback from '../../components/AdminFeedback';
 
-type Tab = 'users' | 'assignments' | 'chats' | 'contact';
+type Tab = 'users' | 'assignments' | 'chats' | 'contact' | 'feedback';
 
 export default function AdminPage() {
+  const { data: session, status } = useSession();
+  const router = useRouter();
   const [activeTab, setActiveTab] = useState<Tab>('assignments');
   const [usersRefreshKey, setUsersRefreshKey] = useState(0);
+
+  useEffect(() => {
+    if (status === 'unauthenticated') {
+      router.replace('/signin');
+    } else if (status === 'authenticated' && session?.user?.role !== 'ADMIN') {
+      router.replace(session?.user?.role === 'COUNSELLOR' ? '/dashboard' : '/');
+    }
+  }, [status, session, router]);
+
+  if (status === 'loading' || status === 'unauthenticated' || session?.user?.role !== 'ADMIN') {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-[#F7F4F2]">
+        <div className="text-lg font-semibold text-[#736B66]">Checking permissions...</div>
+      </div>
+    );
+  }
 
   const handleSignOut = () => {
     // Use next-auth signOut and redirect to the sign-in page
@@ -74,6 +94,16 @@ export default function AdminPage() {
         >
           Contact Messages
         </button>
+        <button
+          onClick={() => setActiveTab('feedback')}
+          className={`px-6 py-3 font-semibold transition-colors ${
+            activeTab === 'feedback'
+              ? 'border-b-2 border-blue-600 text-blue-600'
+              : 'text-gray-600 hover:text-gray-800'
+          }`}
+        >
+          Anonymous Feedback
+        </button>
       </div>
 
       {/* Tab Content */}
@@ -117,6 +147,15 @@ export default function AdminPage() {
             View and manage messages submitted through the &quot;Get In Touch&quot; contact form.
           </p>
           <AdminContactMessages />
+        </div>
+      )}
+      
+      {activeTab === 'feedback' && (
+        <div>
+          <p className="mb-6 text-gray-600">
+            View anonymous feedback submitted by users through the footer.
+          </p>
+          <AdminFeedback />
         </div>
       )}
     </main>

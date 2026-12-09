@@ -35,9 +35,10 @@ export default function AdminAssignments() {
   const [showCreateForm, setShowCreateForm] = useState(false);
   const [selectedPatient, setSelectedPatient] = useState('');
   const [selectedCounsellor, setSelectedCounsellor] = useState('');
-  const [lastRefresh, setLastRefresh] = useState<Date>(new Date());
+  const [lastRefresh, setLastRefresh] = useState<Date | null>(null);
   const [onlineStatus, setOnlineStatus] = useState<OnlineStatus>(new Map());
   const [socketConnected, setSocketConnected] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const socketInitialized = useRef(false);
 
   const fetchData = async () => {
@@ -68,6 +69,7 @@ export default function AdminAssignments() {
   };
 
   useEffect(() => {
+    setMounted(true);
     fetchData();
     
     // Initialize WebSocket for real-time status updates
@@ -226,7 +228,7 @@ export default function AdminAssignments() {
               <span className={`w-2 h-2 rounded-full ${socketConnected ? 'bg-green-500 animate-pulse' : 'bg-red-500'}`}></span>
               {socketConnected ? 'WebSocket Connected' : 'WebSocket Disconnected'}
             </span>
-            • Last updated: {lastRefresh.toLocaleTimeString()}
+            • Last updated: {mounted && lastRefresh ? lastRefresh.toLocaleTimeString() : '--:--'}
           </p>
         </div>
         <div className="flex gap-2">

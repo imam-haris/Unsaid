@@ -2,6 +2,9 @@
 
 import React, { useEffect, useState } from 'react';
 import { useSession } from 'next-auth/react';
+import { useRouter } from 'next/navigation';
+import { Video } from 'lucide-react';
+import { buildAssignmentCallId } from '@/lib/meeting';
 
 type Counsellor = {
   id: string;
@@ -12,6 +15,7 @@ type Counsellor = {
 
 export default function RequestCounsellor() {
   const { data: session } = useSession();
+  const router = useRouter();
   const [assignedCounsellor, setAssignedCounsellor] = useState<Counsellor | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -71,6 +75,13 @@ export default function RequestCounsellor() {
     }
   };
 
+  const startVideoCall = () => {
+    if (assignedCounsellor && session?.user?.id) {
+      const callId = buildAssignmentCallId(assignedCounsellor.id, session.user.id);
+      router.push(`/meeting/${callId}`);
+    }
+  };
+
   const isOnline = (lastActive?: string | null) => {
     if (!lastActive) return false;
     const fiveMinutesAgo = Date.now() - 5 * 60 * 1000;
@@ -116,12 +127,21 @@ export default function RequestCounsellor() {
             </div>
           </div>
 
-          <button
-            onClick={openChat}
-            className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition-colors duration-200"
-          >
-            💬 Start Chat
-          </button>
+          <div className="flex flex-col sm:flex-row gap-3">
+            <button
+              onClick={openChat}
+              className="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition-colors duration-200 cursor-pointer"
+            >
+              💬 Start Chat
+            </button>
+            <button
+              onClick={startVideoCall}
+              className="flex-1 bg-[#FB8728] hover:bg-[#e5761a] text-white font-bold py-3 px-6 rounded-lg transition-colors duration-200 flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <Video size={20} />
+              <span>Start Video Call</span>
+            </button>
+          </div>
         </div>
       ) : (
         <div className="space-y-4 text-center">

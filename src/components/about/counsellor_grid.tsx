@@ -2,206 +2,37 @@
 
 import React from "react";
 import Image from "next/image";
+import { useSession } from "next-auth/react";
+import { useRouter } from "next/navigation";
+import { Video } from "lucide-react";
 
-const counsellors = [
-  {
-    name: "Dr. Priya Sharma",
-    title: "Licensed Clinical Psychologist | Anxiety, Depression, and Trauma Specialist",
-    img: "/counsellors/counsellor.png",
-    socials: [
-      { icon: "/counsellors/insta_icon_brown.svg", link: "/", alt: "Instagram" },
-      { icon: "/counsellors/yt_icon_brown.svg", link: "/", alt: "YouTube" },
-      { icon: "/counsellors/linkedin_icon_brown.svg", link: "/", alt: "LinkedIn" },
-    ],
-  },
-  {
-    name: "Dr. Rohan Mehta",
-    title: "Child and Adolescent Psychologist | ADHD & Learning Disorders Specialist",
-    img: "/counsellors/counsellor.png",
-    socials: [
-      { icon: "/counsellors/insta_icon_brown.svg", link: "/", alt: "Instagram" },
-      { icon: "/counsellors/yt_icon_brown.svg", link: "/", alt: "YouTube" },
-      { icon: "/counsellors/linkedin_icon_brown.svg", link: "/", alt: "LinkedIn" },
-    ],
-  },
-  {
-    name: "Dr. Ananya Gupta",
-    title: "Counselling Psychologist | Relationships, Stress, and Workplace Well-being",
-    img: "/counsellors/counsellor.png",
-    socials: [
-      { icon: "/counsellors/insta_icon_brown.svg", link: "/", alt: "Instagram" },
-      { icon: "/counsellors/yt_icon_brown.svg", link: "/", alt: "YouTube" },
-      { icon: "/counsellors/linkedin_icon_brown.svg", link: "/", alt: "LinkedIn" },
-    ],
-  },
-  {
-    name: "Dr. Aarav Singh",
-    title: "Clinical Psychologist | OCD, Bipolar Disorder, and Mood Therapy",
-    img: "/counsellors/counsellor.png",
-    socials: [
-      { icon: "/counsellors/insta_icon_brown.svg", link: "/", alt: "Instagram" },
-      { icon: "/counsellors/yt_icon_brown.svg", link: "/", alt: "YouTube" },
-      { icon: "/counsellors/linkedin_icon_brown.svg", link: "/", alt: "LinkedIn" },
-    ],
-  },
-
-  {
-    name: "Dr. Priya Sharma",
-    title: "Licensed Clinical Psychologist | Anxiety, Depression, and Trauma Specialist",
-    img: "/counsellors/counsellor.png",
-    socials: [
-      { icon: "/counsellors/insta_icon_brown.svg", link: "/", alt: "Instagram" },
-      { icon: "/counsellors/yt_icon_brown.svg", link: "/", alt: "YouTube" },
-      { icon: "/counsellors/linkedin_icon_brown.svg", link: "/", alt: "LinkedIn" },
-    ],
-  },
-  {
-    name: "Dr. Rohan Mehta",
-    title: "Child and Adolescent Psychologist | ADHD & Learning Disorders Specialist",
-    img: "/counsellors/counsellor.png",
-    socials: [
-      { icon: "/counsellors/insta_icon_brown.svg", link: "/", alt: "Instagram" },
-      { icon: "/counsellors/yt_icon_brown.svg", link: "/", alt: "YouTube" },
-      { icon: "/counsellors/linkedin_icon_brown.svg", link: "/", alt: "LinkedIn" },
-    ],
-  },
-  {
-    name: "Dr. Ananya Gupta",
-    title: "Counselling Psychologist | Relationships, Stress, and Workplace Well-being",
-    img: "/counsellors/counsellor.png",
-    socials: [
-      { icon: "/counsellors/insta_icon_brown.svg", link: "/", alt: "Instagram" },
-      { icon: "/counsellors/yt_icon_brown.svg", link: "/", alt: "YouTube" },
-      { icon: "/counsellors/linkedin_icon_brown.svg", link: "/", alt: "LinkedIn" },
-    ],
-  },
-  {
-    name: "Dr. Aarav Singh",
-    title: "Clinical Psychologist | OCD, Bipolar Disorder, and Mood Therapy",
-    img: "/counsellors/counsellor.png",
-    socials: [
-      { icon: "/counsellors/insta_icon_brown.svg", link: "/", alt: "Instagram" },
-      { icon: "/counsellors/yt_icon_brown.svg", link: "/", alt: "YouTube" },
-      { icon: "/counsellors/linkedin_icon_brown.svg", link: "/", alt: "LinkedIn" },
-    ],
-  },
-
-  {
-    name: "Dr. Priya Sharma",
-    title: "Licensed Clinical Psychologist | Anxiety, Depression, and Trauma Specialist",
-    img: "/counsellors/counsellor.png",
-    socials: [
-      { icon: "/counsellors/insta_icon_brown.svg", link: "/", alt: "Instagram" },
-      { icon: "/counsellors/yt_icon_brown.svg", link: "/", alt: "YouTube" },
-      { icon: "/counsellors/linkedin_icon_brown.svg", link: "/", alt: "LinkedIn" },
-    ],
-  },
-  {
-    name: "Dr. Rohan Mehta",
-    title: "Child and Adolescent Psychologist | ADHD & Learning Disorders Specialist",
-    img: "/counsellors/counsellor.png",
-    socials: [
-      { icon: "/counsellors/insta_icon_brown.svg", link: "/", alt: "Instagram" },
-      { icon: "/counsellors/yt_icon_brown.svg", link: "/", alt: "YouTube" },
-      { icon: "/counsellors/linkedin_icon_brown.svg", link: "/", alt: "LinkedIn" },
-    ],
-  },
-  {
-    name: "Dr. Ananya Gupta",
-    title: "Counselling Psychologist | Relationships, Stress, and Workplace Well-being",
-    img: "/counsellors/counsellor.png",
-    socials: [
-      { icon: "/counsellors/insta_icon_brown.svg", link: "/", alt: "Instagram" },
-      { icon: "/counsellors/yt_icon_brown.svg", link: "/", alt: "YouTube" },
-      { icon: "/counsellors/linkedin_icon_brown.svg", link: "/", alt: "LinkedIn" },
-    ],
-  },
-  {
-    name: "Dr. Aarav Singh",
-    title: "Clinical Psychologist | OCD, Bipolar Disorder, and Mood Therapy",
-    img: "/counsellors/counsellor.png",
-    socials: [
-      { icon: "/counsellors/insta_icon_brown.svg", link: "/", alt: "Instagram" },
-      { icon: "/counsellors/yt_icon_brown.svg", link: "/", alt: "YouTube" },
-      { icon: "/counsellors/linkedin_icon_brown.svg", link: "/", alt: "LinkedIn" },
-    ],
-  },
-
-  {
-    name: "Dr. Priya Sharma",
-    title: "Licensed Clinical Psychologist | Anxiety, Depression, and Trauma Specialist",
-    img: "/counsellors/counsellor.png",
-    socials: [
-      { icon: "/counsellors/insta_icon_brown.svg", link: "/", alt: "Instagram" },
-      { icon: "/counsellors/yt_icon_brown.svg", link: "/", alt: "YouTube" },
-      { icon: "/counsellors/linkedin_icon_brown.svg", link: "/", alt: "LinkedIn" },
-    ],
-  },
-  {
-    name: "Dr. Rohan Mehta",
-    title: "Child and Adolescent Psychologist | ADHD & Learning Disorders Specialist",
-    img: "/counsellors/counsellor.png",
-    socials: [
-      { icon: "/counsellors/insta_icon_brown.svg", link: "/", alt: "Instagram" },
-      { icon: "/counsellors/yt_icon_brown.svg", link: "/", alt: "YouTube" },
-      { icon: "/counsellors/linkedin_icon_brown.svg", link: "/", alt: "LinkedIn" },
-    ],
-  },
-  {
-    name: "Dr. Ananya Gupta",
-    title: "Counselling Psychologist | Relationships, Stress, and Workplace Well-being",
-    img: "/counsellors/counsellor.png",
-    socials: [
-      { icon: "/counsellors/insta_icon_brown.svg", link: "/", alt: "Instagram" },
-      { icon: "/counsellors/yt_icon_brown.svg", link: "/", alt: "YouTube" },
-      { icon: "/counsellors/linkedin_icon_brown.svg", link: "/", alt: "LinkedIn" },
-    ],
-  },
-  {
-    name: "Dr. Aarav Singh",
-    title: "Clinical Psychologist | OCD, Bipolar Disorder, and Mood Therapy",
-    img: "/counsellors/counsellor.png",
-    socials: [
-      { icon: "/counsellors/insta_icon_brown.svg", link: "/", alt: "Instagram" },
-      { icon: "/counsellors/yt_icon_brown.svg", link: "/", alt: "YouTube" },
-      { icon: "/counsellors/linkedin_icon_brown.svg", link: "/", alt: "LinkedIn" },
-    ],
-  },
-
-  {
-    name: "Dr. Priya Sharma",
-    title: "Licensed Clinical Psychologist | Anxiety, Depression, and Trauma Specialist",
-    img: "/counsellors/counsellor.png",
-    socials: [
-      { icon: "/counsellors/insta_icon_brown.svg", link: "/", alt: "Instagram" },
-      { icon: "/counsellors/yt_icon_brown.svg", link: "/", alt: "YouTube" },
-      { icon: "/counsellors/linkedin_icon_brown.svg", link: "/", alt: "LinkedIn" },
-    ],
-  },
-  {
-    name: "Dr. Ananya Gupta",
-    title: "Counselling Psychologist | Relationships, Stress, and Workplace Well-being",
-    img: "/counsellors/counsellor.png",
-    socials: [
-      { icon: "/counsellors/insta_icon_brown.svg", link: "/", alt: "Instagram" },
-      { icon: "/counsellors/yt_icon_brown.svg", link: "/", alt: "YouTube" },
-      { icon: "/counsellors/linkedin_icon_brown.svg", link: "/", alt: "LinkedIn" },
-    ],
-  },
-  {
-    name: "Dr. Aarav Singh",
-    title: "Clinical Psychologist | OCD, Bipolar Disorder, and Mood Therapy",
-    img: "/counsellors/counsellor.png",
-    socials: [
-      { icon: "/counsellors/insta_icon_brown.svg", link: "/", alt: "Instagram" },
-      { icon: "/counsellors/yt_icon_brown.svg", link: "/", alt: "YouTube" },
-      { icon: "/counsellors/linkedin_icon_brown.svg", link: "/", alt: "LinkedIn" },
-    ],
-  },
-];
+import { counsellors } from "@/constants/counsellors";
+import { resolvePatientCallId } from "@/lib/meeting";
 
 // Reusable CounsellorCard component
 const CounsellorCard: React.FC<typeof counsellors[0]> = ({ name, title, img, socials }) => {
+  const { data: session } = useSession();
+  const router = useRouter();
+
+  const handleStartCall = async () => {
+    if (!session?.user?.id) {
+      router.push("/signin");
+      return;
+    }
+
+    if (session.user.role === "COUNSELLOR") {
+      router.push("/dashboard");
+      return;
+    }
+
+    const result = await resolvePatientCallId(session.user.id);
+    if (result.callId) {
+      router.push(`/meeting/${result.callId}`);
+    } else {
+      alert(result.error || "Unable to start video call.");
+    }
+  };
+
   return (
     <div className="group flex flex-col items-start p-4 rounded-4xl gap-4 w-full bg-white hover:bg-[#A1CDD9] hover:shadow-xl transition-all duration-300">
       {/* Image */}
@@ -213,16 +44,35 @@ const CounsellorCard: React.FC<typeof counsellors[0]> = ({ name, title, img, soc
           className="object-cover object-top"
           sizes="(max-width: 768px) 100vw, 50vw"
         />
+        {/* Quick Call Button on Hover */}
+        <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/20 backdrop-blur-[2px]">
+          <button
+            onClick={handleStartCall}
+            className="flex items-center gap-2 px-6 py-3 rounded-full bg-white text-[#A1CDD9] font-bold shadow-lg hover:scale-105 transition-transform cursor-pointer"
+          >
+            <Video size={20} />
+            <span>Start Video Call</span>
+          </button>
+        </div>
       </div>
 
       {/* Text */}
-      <div className="flex flex-col items-start">
-        <div
-          className="font-unsaid font-extrabold text-[#A1CDD9] group-hover:text-white transition-all duration-300 cursor-pointer"
-          style={{ fontSize: "20px" }}
-          onClick={() => (window.location.href = "/counsellor")}
-        >
-          {name}
+      <div className="flex flex-col items-start w-full">
+        <div className="flex justify-between items-start w-full">
+          <div
+            className="font-unsaid font-extrabold text-[#A1CDD9] group-hover:text-white transition-all duration-300 cursor-pointer"
+            style={{ fontSize: "20px" }}
+            onClick={() => (window.location.href = "/counsellor")}
+          >
+            {name}
+          </div>
+          <button
+            onClick={handleStartCall}
+            className="p-2 rounded-full bg-[#F7F4F2] text-[#926247] hover:bg-[#FB8728] hover:text-white transition-colors cursor-pointer"
+            title="Video Call"
+          >
+            <Video size={18} />
+          </button>
         </div>
         <div
           className="font-unsaid font-semibold"
@@ -241,7 +91,7 @@ const CounsellorCard: React.FC<typeof counsellors[0]> = ({ name, title, img, soc
             alt={s.alt}
             width={48}
             height={48}
-            className="rounded-full w-10 cursor-pointer p-2 bg-[#F7F4F2]"
+            className="rounded-full w-10 cursor-pointer p-2 bg-[#F7F4F2] hover:bg-white transition-colors"
             onClick={() => (window.location.href = s.link)}
           />
         ))}
@@ -263,7 +113,7 @@ const Counsellor_Grid: React.FC = () => {
 
       {/* Grid */}
       <div
-        className="grid grid-cols-2 md:grid-cols-4 gap-6 w-full overflow-y-auto p-10 custom-scrollbar"
+        className="grid grid-cols-2 md:grid-cols-4 gap-6 w-full overflow-y-auto p-10 custom-scrollbar "
         // onClick={() => (window.location.href = "/counsellor")}
         style={{ maxHeight: "calc(2 * 370px)" }}
       >

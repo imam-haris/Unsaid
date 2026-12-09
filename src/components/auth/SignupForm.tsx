@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import DOMPurify from "dompurify";
+import { signIn } from "next-auth/react";
 
 export default function SignUpForm() {
   const [showPassword, setShowPassword] = useState(false);
@@ -196,7 +197,18 @@ export default function SignUpForm() {
       if (!r.ok) {
         setErrors((prev) => ({ ...prev, form: json.error || 'Signup failed' }));
       } else {
-        window.location.href = '/connect';
+        // Automatically sign in the user after signup
+        const result = await signIn("credentials", {
+          redirect: false,
+          email: sanitizedEmail,
+          password: sanitizedPassword,
+        });
+
+        if (result?.error) {
+          setErrors((prev) => ({ ...prev, form: "Signup successful, but login failed. Please sign in manually." }));
+        } else {
+          window.location.href = '/connect';
+        }
       }
     } catch {
       setErrors((prev) => ({ ...prev, form: "An unexpected error occurred" }));
