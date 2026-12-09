@@ -55,7 +55,8 @@ export default function GetInTouchClient() {
     doctorReplyControls.start({ scale: 1, opacity: 1, transition: { duration: 0.75, ease: 'easeOut', delay: 0.4 } });
   }, [mockupControls, patientReplyControls, doctorReplyControls]);
 
-  const [matchedCounsellors, setMatchedCounsellors] = useState<any[]>([]);
+  type CounsellorItem = (typeof counsellors)[number];
+  const [matchedCounsellors, setMatchedCounsellors] = useState<CounsellorItem[]>([]);
   const [hasProblems, setHasProblems] = useState<boolean | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
@@ -84,13 +85,16 @@ export default function GetInTouchClient() {
           if (userProblems.length > 0) {
             setHasProblems(true);
             // Get categories from user problems
-            const categories = userProblems.map((p: any) => titleToCategory[p.title]);
+            const categories = (userProblems as { title: string }[]).map(
+              (p) => titleToCategory[p.title]
+            );
             // Filter counsellors that match any of the categories
             const matches = counsellors.filter(c => categories.includes(c.category));
 
             // Select 2-3 unique counsellors
             const uniqueMatches = Array.from(new Set(matches.map(c => c.name)))
               .map(name => matches.find(c => c.name === name))
+              .filter((c): c is CounsellorItem => Boolean(c))
               .slice(0, 3);
 
             if (uniqueMatches.length > 0) {
